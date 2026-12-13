@@ -1,0 +1,10 @@
+numpy
+opencv-python-headless
+pyyaml
+psutil
+playwright
+google-api-python-client
+google-auth-oauthlib
+pandas
+matplotlib
+dpkt

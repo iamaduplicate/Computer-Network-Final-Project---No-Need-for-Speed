@@ -1,0 +1,42 @@
+# Copy to config.teammate.yaml. Replace every REPLACE_* value.
+# Requires the working Ubuntu CDP-enabled source snapshot, not the original code.
+run_name: REPLACE_WITH_UNIQUE_RUN_NAME
+out_root: runs
+seed: 7
+experiment: outage
+modes: [ultraLow]
+outages_s: [0]
+ratelimits_mbit: [0, 2.0, 1.0]
+rounds: 1
+parallel: sequential
+timing:
+  warmup_s: 60
+  impair_at_s: 150
+  session_s: 300
+  ratelimit_s: 120
+  ready_timeout_s: 240
+  live_timeout_s: 180
+  settle_after_live_s: 15
+  gap_between_blocks_s: 30
+sender:
+  agent_url: http://REPLACE_WINDOWS_VMWARE_IP:8765
+  token: REPLACE_PRIVATE_AGENT_TOKEN
+  clock_host: REPLACE_WINDOWS_VMWARE_IP
+  clock_port: 8766
+  bitrate: 3M
+  fps: 30
+  gop_s: 2
+viewer:
+  user: REPLACE_UBUNTU_USER
+  python: /home/REPLACE_UBUNTU_USER/ytlive-bench/.venv/bin/python
+  channel: cdp
+  headless: false
+  quality: auto
+  decode_every: 1
+  cdp_urls:
+    1: http://127.0.0.1:9222
+youtube:
+  mode: api
+  token: token.json
+  streams_state: yt_streams_teammate.json
+  privacy: unlisted

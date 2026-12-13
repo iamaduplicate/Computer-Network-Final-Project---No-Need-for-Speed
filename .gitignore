@@ -1,0 +1,9 @@
+__pycache__/
+.venv*/
+runs/
+token.json
+client_secret*.json
+yt_streams*.json
+config*.local.yaml
+.env*
+*.pcap
