@@ -99,3 +99,21 @@ To repeat the analysis on the same recording, use the run path selected above:
 ```
 
 If the analyzer reports a permission error reading the capture, repeat its command with `sudo .venv/bin/python`. If collection failed before `DONE`, inspect `orchestrator.log` and `sessions/*/viewer.stdout.log` in the failed run directory.
+
+## 5. Generate the figures from the published measurements
+
+You can run this analysis offline after installing the dependencies. It reads the checked-in measurements and requires no YouTube credentials, sender, or live session. From the repository root on Ubuntu, use the Python environment from the Quick Start:
+
+```bash
+.venv/bin/python -m pip install numpy pandas matplotlib
+.venv/bin/python plotting/make_all.py plotting/en.csv figures/paper
+.venv/bin/python plotting/make_all.py plotting/en.csv figures/slides --theme slides
+```
+
+Each command writes seven figures in both PDF and PNG format. To generate only the buffer-deficit figure, append `--only rule` to either command. See the [figure index](plotting/README.md) for output names and modules.
+
+The input table, `plotting/en.csv`, contains the 60 fixed-quality sessions. The buffer-deficit comparison also draws on six Auto-quality or overseas-sender outage observations stored in `EXTRA` in `plotting/common.py`. The plotting commands read the published dataset directly. Running a new live trial produces a separate per-session CSV.
+
+The figures cover baseline latency and buffer, stalls during 16-second outages, the buffer-deficit model, delay added during a freeze, latency after playback resumes, recovery time, and baseline time below five seconds. The presentation combines some panels and includes a separate experimental-design diagram. Output numbering follows the plotting scripts.
+
+Two details matter when interpreting these plots. The before/after plot estimates latency at resume by adding the measured delay increase to baseline latency. For sessions that did not recover, the recovery plot uses the nominal observation window derived from the session schedule and effective outage duration. An arrow indicates that recovery was not observed within that window.
